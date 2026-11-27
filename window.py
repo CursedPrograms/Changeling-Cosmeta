@@ -12,6 +12,7 @@ import time
 import tkinter as tk
 import webbrowser
 from gallery import remember, show as show_gallery
+from inoculant_bridge import InoculantBridge
 from dataclasses import dataclass, field, fields
 from tkinter import colorchooser, filedialog
 
@@ -169,6 +170,8 @@ class Window:
         self.bar.pack(fill="x", padx=12, pady=(6, 2))
         self.status = ctk.CTkLabel(side, text="", text_color="gray65", wraplength=300, justify="left")
         self.status.pack(anchor="w", padx=12)
+        self.inoc = InoculantBridge(self.root, lambda t: self.status.configure(text=t))
+        self.inoc.button(side)
 
         # the layers
         self._section(side, "Layer")
@@ -479,7 +482,7 @@ class Window:
         path = path or filedialog.askopenfilename(title="A photo with a face", filetypes=IMAGE_TYPES)
         if not path:
             return
-        image = read_rgb(path)
+        image = read_rgb(self.inoc.incoming(path))
         if image is None:
             self.status.configure(text=f"Can't read {os.path.basename(path)}")
             return
@@ -499,7 +502,7 @@ class Window:
                                           initialdir=os.path.join(HERE, "makeup_refs"))
         if not path:
             return
-        ref_image = read_rgb(path)
+        ref_image = read_rgb(self.inoc.incoming(path))
         if ref_image is None:
             self.status.configure(text=f"Can't read {os.path.basename(path)}")
             return
@@ -584,7 +587,7 @@ class Window:
             return
         self.status.configure(text="Saving at full size ...")
         self.root.update_idletasks()
-        if write_rgb(path, compose(self.painter, self.layers)):
+        if self.inoc.write(path, lambda p: write_rgb(p, compose(self.painter, self.layers))):
             self.status.configure(text=f"Saved {os.path.basename(path)}")
             remember(path, "Cosmeta")
 

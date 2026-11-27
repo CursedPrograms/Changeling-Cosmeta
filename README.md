@@ -112,6 +112,17 @@ Every control answers at once: the preview is worked on a smaller copy, and Save
 
 `cosmetics/adjust.py` (the editor) is the same file in every Changeling.
 
+## Inoculant
+
+**Inoculant: poison / cure...** in the side panel (when [Inoculant](https://github.com/CursedPrograms/Inoculant) is installed):
+
+- **Save with poison:** saved pictures get an almost invisible cloak on the faces, against face swaps and face
+  recognition. Inoculant's report (how far the face moved from you) shows in the status line.
+- **Cure poison when I open a photo:** photos you open are checked for a cloak and washed with Inoculant's
+  purifiers first.
+- Strength, steps, texture, colour, robustness and the cure's JPEG quality, blur and shrink are sliders.
+- The settings are shared by every Changeling.
+
 ## Licenses
 
 The code is MIT; The face parser was trained on CelebAMask-HQ, which is for non-commercial research; MediaPipe is
